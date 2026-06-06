@@ -1,0 +1,9 @@
+langchain-classic
+langchain-openai
+langchain-google-genai
+langchain-chroma
+langchain-community
+chromadb
+streamlit
+python-dotenv
+pytest

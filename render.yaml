@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: ecommerce-support-agent
+    runtime: python
+    buildCommand: ""
+    startCommand: uv run streamlit run app.py --server.port 10000 --server.address 0.0.0.0
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: NVIDIA_API_KEY
+        sync: false
+    disk:
+      name: chroma-data
+      mountPath: /opt/render/project/src/chroma_db
+      sizeGB: 1

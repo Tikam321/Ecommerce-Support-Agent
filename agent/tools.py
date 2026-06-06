@@ -1,13 +1,23 @@
 from langchain.tools import tool
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_chroma import Chroma
+from pathlib import Path
+from rag.ingest import ingest_documents
 
+CHROMA_PATH = Path(__file__).resolve().parent.parent / "chroma_db"
+
+def ensure_chroma():
+    if not CHROMA_PATH.exists():
+        print("ChromaDB not found — ingesting knowledge base...")
+        ingest_documents()
+        
 @tool
 def search_knowledge_base(query: str) -> str:
     """Use this to answer questions about policies, FAQs, shipping, returns, warranties, and any general product information. Check this FIRST before escalating. Do NOT use this for order-specific lookups."""
+    ensure_chroma()
     embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
     vectorstore = Chroma(
-        persist_directory="chroma_db",
+        persist_directory=str(CHROMA_PATH),
         embedding_function=embeddings
     )
     results = vectorstore.similarity_search_with_relevance_scores(query, k=3)

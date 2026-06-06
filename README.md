@@ -499,23 +499,36 @@ git clone https://github.com/your-username/customer-support-agent
 cd customer-support-agent
 
 # 2. Set up Python environment
-python -m venv venv && source venv/bin/activate
-pip install -r requirements.txt
+uv venv && source .venv/bin/activate
+uv sync
 
-# 3. Add your OpenAI API key
-echo "OPENAI_API_KEY=your_key_here" > .env
+# 3. Add your API keys
+echo "GROQ_API_KEY=your_groq_key_here" > .env
+echo "GOOGLE_API_KEY=your_google_key_here" >> .env
 
-# 4. Ingest your documents
-python rag/ingest.py
+# 4. Ingest your documents (only needed once; auto-ingests on first run)
+uv run python rag/ingest.py
 
-# 5. Start the backend
-uvicorn main:app --reload
-
-# 6. Start the frontend (in a new terminal)
-cd frontend && npm install && npm start
+# 5. Start the Streamlit app
+uv run streamlit run app.py
 ```
 
-Open `http://localhost:3000` and start chatting.
+Open the URL shown in the terminal and start chatting.
+
+---
+
+## Commands Reference
+
+| Action | Command |
+|---|---|
+| **Run Streamlit app** | `uv run streamlit run app.py` |
+| **Start FastAPI backend** | `uv run uvicorn main:app --reload` |
+| **Ingest knowledge base** | `uv run python rag/ingest.py` |
+| **Run all tests** | `uv run pytest tests/ -v` |
+| **Run agent tests only** | `uv run pytest tests/test_agent.py -v` |
+| **Run LLM-as-Judge tests** | `uv run pytest tests/test_judge.py -v --capture=no` |
+| **Install dependencies** | `uv sync` |
+| **Activate virtual env** | `source .venv/bin/activate` |
 
 ---
 
