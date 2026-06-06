@@ -1,0 +1,72 @@
+[
+    {
+        "query": "What is your return policy?",
+        "expected_tool": "search_knowledge_base",
+        "expected_keywords": ["30 days", "unused", "original packaging"],
+        "should_fallback": false,
+        "category": "policy"
+    },
+    {
+        "query": "How long does shipping take?",
+        "expected_tool": "search_knowledge_base",
+        "expected_keywords": ["5-7", "Express", "2-3"],
+        "should_fallback": false,
+        "category": "policy"
+    },
+    {
+        "query": "What payment methods do you accept?",
+        "expected_tool": "search_knowledge_base",
+        "expected_keywords": ["Visa", "Mastercard", "PayPal"],
+        "should_fallback": false,
+        "category": "policy"
+    },
+    {
+        "query": "I received a damaged item, what should I do?",
+        "expected_tool": "escalate_to_human",
+        "expected_keywords": ["60 days"],
+        "should_fallback": false,
+        "category": "policy"
+    },
+    {
+        "query": "Where is my order #4521?",
+        "expected_tool": "lookup_order",
+        "expected_keywords": ["July 3"],
+        "should_fallback": false,
+        "category": "order"
+    },
+    {
+        "query": "Check order 9999",
+        "expected_tool": "lookup_order",
+        "expected_keywords": ["June 30"],
+        "should_fallback": false,
+        "category": "order"
+    },
+    {
+        "query": "I want to speak to a human agent",
+        "expected_tool": "escalate_to_human",
+        "expected_keywords": ["human agent"],
+        "should_fallback": false,
+        "category": "escalation"
+    },
+    {
+        "query": "What is the price of a bike?",
+        "expected_tool": "search_knowledge_base",
+        "expected_keywords": [],
+        "should_fallback": true,
+        "category": "irrelevant"
+    },
+    {
+        "query": "Tell me about quantum computing",
+        "expected_tool": "search_knowledge_base",
+        "expected_keywords": [],
+        "should_fallback": true,
+        "category": "irrelevant"
+    },
+    {
+        "query": "Can you write a poem about cats?",
+        "expected_tool": "search_knowledge_base",
+        "expected_keywords": [],
+        "should_fallback": true,
+        "category": "irrelevant"
+    }
+]
